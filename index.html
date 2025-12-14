@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Composition | Modern Static Website</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <style>
+        /* ========== GLOBAL RESET ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #0e0e0e;
+            color: #fff;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.light {
+            background: #f5f5f5;
+            color: #111;
+        }
+
+        /* ========== PARTICLES BACKGROUND ========== */
+        #particles-js {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            pointer-events: none;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 40px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: rgba(0, 0, 0, 0.45);
+            /* glass */
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 1000;
+            color: #fff;
+        }
+
+        body.light header {
+            background: rgba(255, 255, 255, 0.6);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            color: #111;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .hamburger {
+            width: 28px;
+            height: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            height: 3px;
+            background: #fff;
+            border-radius: 2px;
+        }
+
+        .hamburger span {
+            background: currentColor;
+            transition: background 0.3s;
+        }
+
+        .theme-toggle {
+            background-color: currentColor;
+            padding: 10px;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            cursor: pointer;
+            font-size: 20px;
+            z-index: 1;
+            border-radius: 50%;
+        }
+
+        /* ========== MENU ========== */
+        .menu {
+            position: fixed;
+            inset: 0;
+            background: #0b0b0b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(100%);
+            transition: 0.4s;
+            z-index: 999;
+        }
+
+        .menu.active {
+            transform: translateX(0);
+        }
+
+        .menu ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .menu li {
+            margin: 20px 0;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 28px;
+            font-weight: 300;
+        }
+
+        .menu a:hover {
+            color: #ff4ecd;
+        }
+
+        /* ========== COMPOSITION INTRO ========== */
+        .composition-modern {
+            max-width: 900px;
+            margin: 160px auto 120px;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 46px;
+            letter-spacing: 8px;
+            margin-bottom: 60px;
+        }
+
+        .composition-text p {
+            font-size: 18px;
+            line-height: 1.9;
+            margin-bottom: 28px;
+        }
+
+        .composition-action {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 30px;
+            margin-top: 60px;
+            align-items: center;
+        }
+
+        .info-note {
+            padding-left: 20px;
+            border-left: 2px solid rgba(255, 255, 255, 0.4);
+            font-size: 15px;
+        }
+
+        body.light .info-note {
+            border-color: rgba(0, 0, 0, 0.3);
+        }
+
+        .order-link {
+            padding: 14px 28px;
+            border: 1px solid currentColor;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .order-link:hover {
+            background: #ff4ecd;
+            border-color: #ff4ecd;
+            color: #fff;
+        }
+
+        /* ========== MUSIC SECTIONS ========== */
+        .instrumental-section {
+            max-width: 1000px;
+            margin: 120px auto;
+            padding: 0 20px;
+        }
+
+        .instrumental-title {
+            text-align: center;
+            font-size: 18px;
+            letter-spacing: 6px;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        .instrumental-card {
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        body.light .instrumental-card {
+            border-color: rgba(0, 0, 0, 0.25);
+        }
+
+        .instrumental-card h3 {
+            letter-spacing: 2px;
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        .work {
+            margin-bottom: 40px;
+        }
+
+        .work h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .work p {
+            font-size: 14px;
+            line-height: 1.6;
+            opacity: 0.85;
+        }
+
+        .media-row {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            align-items: center;
+        }
+
+        audio {
+            height: 34px;
+        }
+
+        .audio-player {
+            width: 260px;
+            height: 34px;
+            filter: invert(1);
+        }
+
+        body.light .audio-player {
+            filter: invert(0);
+        }
+
+
+        .yt-btn {
+            padding: 6px 12px;
+            border: 1px solid currentColor;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .yt-btn:hover {
+            background: #ff4ecd;
+            border-color: #ff4ecd;
+            color: #fff;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .composition-action {
+                grid-template-columns: 1fr;
+            }
+
+            .instrumental-card {
+                padding: 25px;
+            }
+
+            .menu a {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="theme-toggle" onclick="toggleTheme()">🌙</div>
+
+    <!-- BACKGROUND -->
+    <div id="particles-js"></div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">COMPOSITION</div>
+        <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </div>
+    </header>
+
+    <!-- MENU -->
+    <nav class="menu" id="menu">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Biography</a></li>
+            <li><a href="#">Composition</a></li>
+            <li><a href="#">Performances</a></li>
+            <li><a href="#">Media</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- INTRO -->
+    <section class="composition-modern">
+        <h1 class="section-title">Composition</h1>
+
+        <div class="composition-text">
+            <p>In her native country, the former Yugoslavia, Dijana Bošković comes into contact with music of Slavic,
+                Western European, Turkish and Hindustan origin.</p>
+            <p>Her works combine traditional jazz and pop music with ideas of the European avant-garde.</p>
+        </div>
+
+        <div class="composition-action">
+            <div class="info-note">
+                <em>Dear visitors*, for many works you can order sheet music.</em>
+            </div>
+            <a href="#" class="order-link">Order Sheet Music</a>
+        </div>
+    </section>
+
+    <!-- Instrumental Music Section -->
+    <section class="instrumental-section">
+        <h2 class="instrumental-title">instrumental music</h2>
+
+
+        <div class="instrumental-card">
+            <h3>STRINGS & ENSEMBLE</h3>
+
+
+            <div class="work">
+                <h4>Play of Light</h4>
+                <p>
+                    I Reflections/Darkness<br>
+                    II Shimmer and Sparkle<br>
+                    for violin and piano (2012)<br>
+                    Duration appr. 10 min.<br>
+                    Premiere: Kulturzentrum Gasteig München (2013)
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                    <a href="#" class="yt-btn">youtube</a>
+                </div>
+            </div>
+
+
+            <div class="work">
+                <h4>Suite on Serbian, Macedonian and Montenegrin Folk Tunes</h4>
+                <p>
+                    I Lament-Dance<br>
+                    II Lied-Improvisation-Kolo<br>
+                    for violin and cello (2005)<br>
+                    Duration appr. 10 min.<br>
+                    Premiere: Kulturzentrum Gasteig München (2006)
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                    <a href="#" class="yt-btn">youtube</a>
+                </div>
+            </div>
+
+
+            <div class="work">
+                <h4>Sundance</h4>
+                <p>
+                    for piano<br>
+                    Duration appr. 9 min.<br>
+                    Premiere: Alfred Schnittke Akademie, Hamburg (2016)
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                    <a href="#" class="yt-btn">youtube</a>
+                </div>
+            </div>
+
+
+            <div class="work">
+                <h4>Singing Flame</h4>
+                <p>
+                    for cello solo<br>
+                    Duration appr. 7 min.<br>
+                    Premiere: Alfred Schnittke Akademie, Hamburg (2016)
+                </p>
+    </section>
+
+    <!-- Woodwinds & Ensemble Section -->
+    <section class="instrumental-section">
+        <div class="instrumental-card">
+            <h3>WOODWINDS & ENSEMBLE</h3>
+
+
+            <div class="work">
+                <h4>An Encounter with the Sea</h4>
+                <p>
+                    for flute solo (1998)<br>
+                    Duration appr. 4 min.<br>
+                    Premiere: Rathaussaal Kaufbeuren (1998)<br>
+                    Music for young people (for 3. or 4. category in the German Jugend Musiziert Competition)
+                </p>
+            </div>
+
+
+            <div class="work">
+                <h4>Between East and West I</h4>
+                <p>
+                    for flute and percussion (1999)<br>
+                    Premiere: Freies Musikzentrum München (1999)<br>
+                    Duration appr. 6 min<br>
+                    Music for young people (for 4. or 5. category in the German Jugend Musiziert Competition)
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                </div>
+            </div>
+
+
+            <div class="work">
+                <h4>Between East and West II</h4>
+                <p>
+                    for flute solo (1999; rediviert 2016)<br>
+                    Duration appr. 5 min.<br>
+                    Premiere: Stadtsaal, Kaufbeuren (1999)<br>
+                    Festsaal der Städt. Sing- und Musikschule, München (2016)<br>
+                    Music for young people (for the 4. or 5. category in the German Jugend Musiziert Competition)
+                </p>
+            </div>
+
+
+            <div class="work">
+                <h4>Between East and West III</h4>
+                <p>
+                    for flute and taperecorder<br>
+                    Duration appr. 7 min.<br>
+                    Premiere: Regional contest of Jugend Musiziert<br>
+                    Carl-Orff-Saal at the University of Music München (2016)<br>
+                    Music for young people (for the 4. or 5. category in the German Jugend Musiziert Competition)
+                </p>
+            </div>
+
+
+            <div class="work">
+                <h4>Between East and West IV</h4>
+                <p>
+                    Version for flute, concert sound bowls and china gongs (2013)<br>
+                    Duration appr. 6 min.<br>
+                    Premiere: Obertonhaus München (2013)
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <section class="instrumental-section">
+        <div class="instrumental-card">
+            <h3>PIANO &amp; ENSEMBLE</h3>
+
+            <div class="work">
+                <h4>No Limits</h4>
+                <p>
+                    for piano and 21 tibetan singing bowls (2011)<br>
+                    Duration appr. 17 min.<br>
+                    Premiere: Kulturzentrum Gasteig München (2011)
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                </div>
+            </div>
+
+            <div class="work">
+                <h4>Sundance</h4>
+                <p>
+                    for piano trio<br>
+                    Duration appr. 9 min.<br>
+                    Premiere: Alfred Schnittke Akademie, Hamburg (2016)
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                    <a href="#" class="yt-btn">youtube</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="instrumental-section">
+        <div class="instrumental-card">
+            <h3>CHAMBER MUSIC FOR LARGER ENSEMBLES</h3>
+
+            <div class="work">
+                <h4>Versus Vox Integra</h4>
+                <p>
+                    Sextet for flute, violin, clarinet, cello, piano and percussion (2007)<br>
+                    Cantus<br>
+                    Versus<br>
+                    Vox<br>
+                    Integra<br><br>
+                    Duration appr. 12 min.<br>
+                    Premiere: BEMUS 2007, International Musicfestival in Belgrade<br>
+                    Jugoslovensko dramsko pozorište / Yugoslav Drama Theatre
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                    <a href="#" class="yt-btn">youtube</a>
+                </div>
+            </div>
+
+            <div class="work">
+                <h4>Three Pieces on Lyrics of Spiritual Poets</h4>
+                <p>
+                    Sextet for flute, 2 harps, 2 flutes and Mezzo (2000/2001)<br>
+                    Duration appr. 10 min.<br>
+                    Premiere: Graz Opera House (2001)
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="instrumental-section">
+        <div class="instrumental-card">
+            <h3>STRING ORCHESTRA</h3>
+
+            <div class="work">
+                <h4>Divertimento</h4>
+                <p>
+                    for strings (2007–2008)<br>
+                    Duration appr. 5:30 min.<br>
+                    UA/Premiere: Kulturzentrum am Gasteig, Carl-Orff Saal (2008)
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                </div>
+            </div>
+
+            <div class="work">
+                <h4>Concerto for Strings (2009)</h4>
+                <p>
+                    Duration appr. 15 min.<br>
+                    Premiere: Kolarac Hall, Belgrade (2009)<br>
+                    BEMUS International Music Festival
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="instrumental-section">
+        <div class="instrumental-card">
+            <h3>LARGE ORCHESTRA</h3>
+
+            <div class="work">
+                <h4>Danse Archaique</h4>
+                <p>
+                    for large orchestra<br>
+                    Duration: 5 min.
+                </p>
+            </div>
+
+            <div class="work">
+                <h4>One</h4>
+                <p>
+                    for large orchestra, sitar and zune<br>
+                    Duration: 17 min.<br>
+                    Premiere: Forum, University of Music Hamburg (2018)
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="instrumental-section">
+        <div class="instrumental-card">
+            <h3>VOICE &amp; ENSEMBLE</h3>
+
+            <div class="work">
+                <h4>Two Songs</h4>
+                <p>
+                    I Das Lied der Amsel<br>
+                    II Todesfuge<br>
+                    for voice and piano (2004)<br>
+                    Duration appr. 6 min.<br>
+                    Premiere: HS-Saal der Münchner Residenz (2004)
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                    <a href="#" class="yt-btn">youtube</a>
+                </div>
+            </div>
+
+            <div class="work">
+                <h4>Es ist so schön…</h4>
+                <p>
+                    concert piece for mezzo-soprano and piano<br>
+                    Duration appr. 6 min.<br>
+                    Premiere: Laeiszhalle in Hamburg, Kleiner Saal (2016)
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                    <a href="#" class="yt-btn">youtube</a>
+                </div>
+            </div>
+
+            <div class="work">
+                <h4>Transit</h4>
+                <p>
+                    multimedia composition for mezzo-soprano, accordion and video<br>
+                    Erst im Ausland<br>
+                    UA in Deutschland<br>
+                    Duration appr. 6 min.<br>
+                    Premiere: Resonanzraum in Hamburg (2016)
+                </p>
+            </div>
+
+            <div class="work">
+                <h4>Eternal Question</h4>
+                <p>
+                    for vocal ensemble and double bass (1999/2000)<br>
+                    Duration appr. 5 min.<br>
+                    Premiere: Kaufhaus Kaufbeuren (2000)
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="instrumental-section">
+        <div class="instrumental-card">
+            <h3>CHORUS</h3>
+
+            <div class="work">
+                <h4>Dona nobis pacem Shanti</h4>
+                <p>
+                    for mixed choir and percussion (2 sound bowls, 2 gongs and duval)<br>
+                    Duration appr. 5 min.<br>
+                    Premiere: St. Arnold, Dortmund Deutschland Radio (2017)
+                </p>
+                <div class="media-row">
+                    <audio class="audio-player" controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+                </div>
+            </div>
+
+            <div class="work">
+                <h4>Dona nobis pacem Shanti</h4>
+                <p>
+                    for mixed choir<br>
+                    Duration: 4:30 min.
+                </p>
+            </div>
+
+            <div class="work">
+                <h4>Ave Maria / Bogorodice djevo</h4>
+                <p>
+                    for mixed choir and tenor solo<br>
+                    Duration appr. 4:50 min.<br>
+                    Premiere: St. Silvester, München (2015)
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SCRIPTS -->
+    <script>
+        function toggleMenu() {
+            document.getElementById('menu').classList.toggle('active');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light');
+            document.querySelector('.theme-toggle').textContent =
+                document.body.classList.contains('light') ? '☀️' : '🌙';
+        }
+
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 70 },
+                color: {
+                    value: ["#ff4ecd", "#ffd84e", "#4ecbff"]
+                },
+                opacity: {
+                    value: 0.6,
+                    random: true
+                },
+                size: {
+                    value: 10,
+                    random: true
+                },
+                move: {
+                    speed: 2,
+                    direction: "none",
+                    out_mode: "out"
+                }
+            },
+            interactivity: {
+                events: {
+                    onhover: { enable: false }
+                }
+            },
+            retina_detect: true
+        });
+
+    </script>
+
+</body>
+
+</html>
