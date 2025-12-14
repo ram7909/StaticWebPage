@@ -1,0 +1,243 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    color: #ffffff;
+    overflow-x: hidden;
+    background: url("/assets/bg.jpg") center/cover no-repeat fixed;
+}
+
+/* ================= PARTICLES ================= */
+#particles-js {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ================= HEADER ================= */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(12, 30, 52, 0.6);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    z-index: 1000;
+    color: #fff;
+}
+
+header img{
+    left: 40px;
+    height: 50px;
+}
+
+.hamburger {
+    position: absolute;
+    right: 40px;
+    width: 28px;
+    height: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.hamburger span {
+    height: 3px;
+    background: currentColor;
+    border-radius: 2px;
+}
+
+/* ================= MENU ================= */
+.menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 220px;
+    background: rgba(15, 35, 60, 0.98);
+    transform: translateX(100%);
+    transition: 0.4s ease;
+    z-index: 999;
+    padding-top: 120px;
+}
+
+.menu.active {
+    transform: translateX(0);
+}
+
+.menu ul {
+    list-style: none;
+    padding: 0 20px;
+}
+
+.menu li {
+    margin-bottom: 16px;
+}
+
+.menu a {
+    display: block;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #6f8fb3;
+    color: #e8eef6;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 6px;
+}
+
+.menu a:hover {
+    background: #6f8fb3;
+    color: #0c1e34;
+}
+
+/* ================= INTRO ================= */
+.main{
+    background: rgba(15, 35, 60, 0.85);
+}
+
+.composition-modern {
+    max-width: 900px;
+    margin: 52px auto 120px;
+    padding: 180px 20px 50px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 40px;
+    letter-spacing: 6px;
+    margin-bottom: 50px;
+}
+
+.composition-text {
+    text-align: left;
+}
+
+.composition-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.composition-action {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 30px;
+    margin-top: 40px;
+    align-items: center;
+}
+
+.info-note {
+    padding-left: 20px;
+    border-left: 2px solid #b8cbe3;
+    font-size: 14px;
+}
+
+.order-link {
+    padding: 12px 24px;
+    border: 1px solid #b8cbe3;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.order-link:hover {
+    background: #b8cbe3;
+    color: #0c1e34;
+}
+
+/* ================= SECTIONS ================= */
+.instrumental-section {
+    max-width: 1000px;
+    margin: 120px auto;
+    padding: 0 20px;
+}
+
+.last-section {
+    max-width: 1000px;
+    margin: 120px auto 0px;
+    padding: 0 20px 10px 20px;
+}
+
+.instrumental-title {
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 5px;
+    margin-bottom: 40px;
+}
+
+.instrumental-card {
+    border: 1px solid #6f8fb3;
+    padding: 40px;
+    background: rgba(15, 35, 60, 0.85);
+}
+
+.instrumental-card h3 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.work {
+    margin-bottom: 35px;
+}
+
+.work h4 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.work p {
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.media-row {
+    display: flex;
+    gap: 14px;
+    margin-top: 10px;
+    align-items: center;
+}
+
+audio {
+    height: 32px;
+    filter: invert(1);
+}
+
+.yt-btn {
+    padding: 5px 10px;
+    border: 1px solid #b8cbe3;
+    font-size: 12px;
+    text-decoration: none;
+    color: #fff;
+}
+
+.yt-btn:hover {
+    background: #b8cbe3;
+    color: #0c1e34;
+}
+
+@media (max-width: 768px) {
+    .composition-action {
+        grid-template-columns: 1fr;
+    }
+
+    .instrumental-card {
+        padding: 25px;
+    }
+
+     .menu {
+        width: 100vw;
+    }
+}
